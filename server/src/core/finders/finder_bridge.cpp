@@ -11,6 +11,7 @@ RPGolWindSet inputFFIToWindSet(const OgWindFinderInputFFI &input, const size_t s
         windSet.mWinds[i].mDirection = input.winds[i].mDirection;
         windSet.mWinds[i].mSpeed = input.winds[i].mSpeed;
     }
+    windSet.mPin = input.pin;
     return windSet;
 }
 
@@ -23,7 +24,7 @@ OgWindFinderOutputFFI windSetToOutputFFI(const RPGolWindSet &windSet)
         output.winds[i].mDirection = windSet.mWinds[i].mDirection;
         output.winds[i].mSpeed = windSet.mWinds[i].mSpeed;
     }
-
+    output.pin = windSet.mPin;
     return output;
 }
 

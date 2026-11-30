@@ -11,6 +11,7 @@ pub struct Payload {
     pub last_known_seed: Option<u32>,
     pub num_to_check: Option<u32>,
     pub winds: Vec<Wind>,
+    pub pin: Option<u32>,
 }
 
 const VALID_GAMES: &[&str] = &["og_1.0", "og_1.1", "wsr"];
@@ -39,6 +40,11 @@ fn validate_payload(payload: &Payload) -> Result<(), String> {
         }
         if wind.speed > 17 || wind.direction == 16 {
             return Err(format!("Invalid wind speed {}", wind.speed));
+        }
+    }
+    if let Some(pin) = payload.pin {
+        if pin != 0 && pin != 1 && pin != 2 && pin != 3 {
+            return Err(format!("Invalid pin {}", pin));
         }
     }
 
@@ -135,7 +141,7 @@ fn payload_to_ffi(payload: &Payload) -> OgWindFinderInputFFI {
         };
     }
 
-    OgWindFinderInputFFI { winds }
+    OgWindFinderInputFFI { winds, pin: payload.pin.unwrap_or(0) }
 }
 
 pub async fn find_og_wind_route(Json(payload): Json<Payload>) -> impl IntoResponse {

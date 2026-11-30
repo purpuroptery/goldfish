@@ -22,8 +22,9 @@ class RPGolWindSet
 public:
     size_t mSize;
     std::vector<Wind> mWinds;
+    int mPin; // 0 = wildcard
 
-    RPGolWindSet(size_t size = RPGolDefine::HOLE_SIZE) : mSize(size), mWinds(size) {}
+    RPGolWindSet(size_t size = RPGolDefine::HOLE_SIZE) : mSize(size), mWinds(size), mPin(0) {}
 
     bool operator==(const RPGolWindSet &rhs) const
     {
@@ -40,6 +41,10 @@ public:
                 // }
                 return false;
             }
+        }
+        if (mPin != 0 && rhs.mPin != 0 && mPin != rhs.mPin)
+        {
+            return false;
         }
         return true;
     }

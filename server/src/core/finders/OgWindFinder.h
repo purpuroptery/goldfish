@@ -33,6 +33,10 @@ public:
         RPUtlRandom::initialize(seed);
         auto windSet = RPGolWindSet();
         RPGolConfig::getInstance()->MakeWindSet(diff_Ninehole, windSet, ver_1_0);
+        RPUtlRandom::advance(7);
+        u32 s = RPUtlRandom::getSeed();
+        if (!ver_1_0) s >>= 16;
+        windSet.mPin = ((s & 0xFFFF) * 3) / 0x10000 + 1;
         return {seed, windSet};
     }
 

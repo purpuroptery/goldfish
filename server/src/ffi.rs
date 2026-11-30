@@ -8,12 +8,14 @@ mod ffi {
 
     struct OgWindFinderInputFFI {
         winds: [WindFFI; 21],
+        pin: u32,
     }
 
     #[derive(Clone)]
     struct OgWindFinderOutputFFI {
         seed: u32,
         winds: [WindFFI; 21],
+        pin: u32,
     }
 
     struct OgWindFinderOutputWithErrorFFI {
@@ -76,6 +78,7 @@ use serde::{Deserialize, Serialize};
 pub struct OgWindFinderOutput {
     pub seed: u32,
     pub winds: Vec<Wind>,
+    pub pin: u32,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -110,6 +113,7 @@ impl From<crate::ffi::OgWindFinderOutputFFI> for OgWindFinderOutput {
         OgWindFinderOutput {
             seed: o.seed,
             winds: o.winds.iter().cloned().map(Wind::from).collect(),
+            pin: o.pin,
         }
     }
 }
