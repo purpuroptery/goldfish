@@ -28,7 +28,7 @@ public:
         auto windSet = RPGolWindSet(21);
         Sp2GolConfig::getInstance()->MakeWindSet(rand, diff_Sp2_18Hole, windSet);
         u32 s = 0;
-        for (int i = 0; i < 42; i++)
+        for (int i = 0; i < 43; i++)
             s = rand.Rand();
         windSet.mPin = (((s >> 16) & 0xFFFF) * 3) / 0x10000 + 1;
         return {seed, windSet};
